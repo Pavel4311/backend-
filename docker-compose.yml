@@ -1,0 +1,33 @@
+name: approval
+
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: approval-backend
+    environment:
+      DATABASE_URL: sqlite:////data/approval.db
+    volumes:
+      - backend_data:/data
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health').status==200 else 1)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: approval-frontend
+    environment:
+      VITE_BACKEND_URL: http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "5173:5173"
+
+volumes:
+  backend_data:

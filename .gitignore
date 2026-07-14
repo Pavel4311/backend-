@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+backend/.venv/
+backend/approval.db
+backend/.pytest_cache/
+.pytest_cache/
+.coverage
+node_modules/
+frontend/node_modules/
+frontend/dist/
+.vite/
+.DS_Store
+*.log
